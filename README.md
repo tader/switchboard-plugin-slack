@@ -60,12 +60,13 @@ npm ci
 npm run check
 npm test
 SWITCHBOARD_ROOT=/path/to/current-core node --experimental-test-module-mocks scripts/isolated.mjs
+SWITCHBOARD_ROOT=/path/to/current-core node --experimental-test-module-mocks scripts/isolated.mjs --desktop
 SWITCHBOARD_ROOT=/path/to/switchboard-0.17.0 npm run integration
 SWITCHBOARD_ROOT=/path/to/staged-contract-core npm run integration:contracts
 SWITCHBOARD_ROOT=/path/to/staged-contract-core npm run integration:native
 ```
 
-The legacy regression test builds a temporary legacy installer fixture and uses the actual Switchboard installer, plugin manager, OAuth helper, proxy and API parser with temporary state and fixture providers. It verifies OAuth refresh persistence, encrypted web-session source selection, source removal and restart without accessing a live workspace. Desktop import was additionally validated against a signed-in macOS Slack session using only identity metadata; browser sign-in has fixture coverage. CI uses Node 24 and a pinned Switchboard core revision.
+The offline integration tests require a checkout with the full Git history. The isolated test checks consent, offline migration, credential rotation and access through the proxy after a restart. The legacy regression test loads the archived 1.4.0 plugins and uses the actual Switchboard installer, plugin manager, OAuth helper, proxy and API parser with temporary state and fixture providers. It verifies OAuth refresh persistence, encrypted web-session source selection, source removal and restart without accessing a live workspace. Desktop import was additionally validated against a signed-in macOS Slack session using only identity metadata; browser sign-in has fixture coverage. CI uses Node 24 and pinned Switchboard core revisions.
 
 For opt-in identity-only validation, configure `SWITCHBOARD_URL`, `SWITCHBOARD_TOKEN`, and `SLACK_CONNECTION`, then run `npm run check:access`. An explicit `--write` additionally posts and deletes a disposable message in `SLACK_TEST_CHANNEL`; never select a conversation without permission to test there. Secrets are not printed or written by the diagnostic script. Live message writes have not been tested as part of initial implementation.
 

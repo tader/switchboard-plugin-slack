@@ -24,6 +24,8 @@ export async function provision(destination,user,plugin,...actions) {
   const manifest=JSON.parse(await readFile(join(root,'plugin.json')));
   const allowed=manifest.permissions.optional.map(o=>o.feature);
   if(!actions.length || actions.some(a=>!allowed.includes(a)))throw Error('Choose from '+allowed.join(', '));
+  if(new Set(actions).size!==actions.length)throw Error('Choose each action only once.');
+  if(plugin==='slack'&&!actions.some(a=>['source','oauth'].includes(a)))throw Error('Choose at least one sign-in method.');
   const repository='tader/switchboard-plugin-slack';
   await mkdir(destination,{mode:0o700});
   const directory=await realpath(destination);
