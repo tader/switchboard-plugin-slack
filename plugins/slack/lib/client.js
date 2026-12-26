@@ -40,14 +40,15 @@ const AUTH = new Set([
   "not_authed",
 ]);
 export class SlackClient {
-  constructor(fetcher = fetch) {
+  constructor(fetcher = fetch, hostManaged = false) {
+    this.hostManaged = hostManaged;
     this.fetcher = fetcher;
     this.cooldowns = new Map();
   }
   async call(credentials, method, args = {}, signal) {
     if (!METHODS.has(method)) throw fail("unsupported_method");
     if (
-      credentials.kind === "web" &&
+      !this.hostManaged && credentials.kind === "web" &&
       (!/^xoxc-[A-Za-z0-9-]{10,2048}$/.test(credentials.accessToken) ||
         !/^xoxd-[A-Za-z0-9%_+\/=-]{10,8192}$/.test(credentials.cookie) ||
         typeof credentials.userAgent !== "string" ||

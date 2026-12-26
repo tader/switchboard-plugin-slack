@@ -37,6 +37,14 @@ fs.cpSync(
   path.join(archiveRoot, "plugins/slack-authentication"),
   { recursive: true },
 );
+// Build the previous package format only in the temporary legacy installer fixture.
+for(const id of ["slack","slack-authentication"]){
+  const file=path.join(archiveRoot,"plugins",id,"plugin.json");
+  const {name,version,description,icon}=JSON.parse(fs.readFileSync(file));
+  fs.writeFileSync(file,JSON.stringify({id,name,version,description,icon,
+    ...(id==="slack"?{dependencies:["oauth2","slack-authentication"],settings:[
+      {key:"clientId",label:"Client ID"},{key:"clientSecret",label:"Client secret",type:"secret"}]}:{})}));
+}
 const tar = createRequire(path.join(core, "package.json"))("tar"),
   archive = path.join(dir, "slack.tgz");
 await tar.c({ gzip: true, file: archive, cwd: dir }, ["archive-root"]);
