@@ -85,6 +85,12 @@ try{
     const plugin=await loadPlugin();
     active.push(plugin);
     const service=plugin.services[0];
+    if(app){
+      assert.deepEqual(service.outputPreviews,[{
+        origin:service.baseUrl,method:'GET',path:'/capabilities',authMethods:service.authMethods.map(m=>m.id),
+        fields:{nativeUnreadCoverage:{maxBytes:32}},
+      }]);
+    }else assert.equal(service.outputPreviews,undefined);
     const method=service.authMethods.at(-1);
     const mode=app?'oauth':desktop?'desktop':'browser';
     const args={config:app?{access:'write'}:{workspaceUrl:'https://test.slack.com/'},callbackUrl:'https://example.invalid/',state:'test'};
@@ -187,6 +193,10 @@ try{
       const state=await apiCall('slack',restart?'/status':'/status?renew=true');
       assert.equal((await state.response.json()).ready,true);
       assert.equal(api.at(-1)[1].authorization,'Bearer synthetic-rotated');
+      for(const id of ['slack','linked']){
+        const capabilities=await apiCall(id,'/capabilities');
+        assert.equal((await capabilities.response.json()).nativeUnreadCoverage,'only_where_returned');
+      }
       const linked=await apiCall('linked','/status');
       assert.equal((await linked.response.json()).ready,true);
       assert.equal(api.at(-1)[1].cookie,'d=synthetic');

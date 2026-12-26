@@ -11,7 +11,8 @@ const read=["auth.test","users.info","users.list","users.conversations","convers
 const write=["conversations.open","chat.postMessage","chat.update","chat.delete","reactions.add","reactions.remove","conversations.mark"];
 assert.deepEqual(new Set([...read,...write,"rtm.connect"]),METHODS);
 const path=method=>"/api/"+method;
-const client={readPosts:operations.filter(o=>o.method==="POST"&&!o.write).map(o=>o.path),
+const client={preview:{path:"/capabilities",field:"nativeUnreadCoverage",maxBytes:32},
+  readPosts:operations.filter(o=>o.method==="POST"&&!o.write).map(o=>o.path),
   authorize:"/oauth/v2_user/authorize",token:"/api/oauth.v2.user.access",read:read.map(path),write:write.map(path),
   readScopes:READ_SCOPES,writeScopes:WRITE_SCOPES,userSocket:path("rtm.connect"),appSocket:path("apps.connections.open"),
   appEvents:path("apps.event.authorizations.list"),socketOrigin:"https://app.slack.com"};

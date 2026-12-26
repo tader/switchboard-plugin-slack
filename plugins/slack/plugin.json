@@ -27,6 +27,11 @@
           "userField": "user_id",
           "botField": "bot_id",
           "client": {
+            "preview": {
+              "path": "/capabilities",
+              "field": "nativeUnreadCoverage",
+              "maxBytes": 32
+            },
             "readPosts": [
               "/contexts/batch"
             ],
