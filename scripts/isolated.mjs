@@ -70,7 +70,7 @@ try{
     saveDecision(id,approve(pkg,'admin',actions));
     authorities.push(decision);
     writeFileSync(policy,JSON.stringify({authorities}));
-    const loadPlugin=()=>isolatedInstance({id,manifest,dir,source,enabled:true},undefined,undefined,'secret','client',true,'A123456','synthetic-app');
+    const loadPlugin=()=>isolatedInstance({id,manifest,dir,source,enabled:true},undefined,undefined,'secret','client',true,undefined,'A123456','synthetic-app');
     const plugin=await loadPlugin();
     active.push(plugin);
     const service=plugin.services[0];
