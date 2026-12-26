@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -26,17 +27,14 @@ fs.mkdirSync(process.env.SWITCHBOARD_DATA_DIR, { recursive: true });
 const load = (file) => import(pathToFileURL(path.join(core, file)).href),
   realFetch = globalThis.fetch;
 const { scopesFor } = await import("../plugins/slack/lib/auth.js");
-const sha = "a".repeat(40),
+// Pin the actual last legacy release. New manifest versions must not change
+// the installer fixture or silently rewrite its dependencies or settings.
+const sha = "1f7ae2110a61d18250698ab3cad1b109647e8b5e",
   archiveRoot = path.join(dir, "archive-root");
-fs.mkdirSync(path.join(archiveRoot, "plugins"), { recursive: true });
-fs.cpSync("plugins/slack", path.join(archiveRoot, "plugins/slack"), {
-  recursive: true,
+fs.mkdirSync(archiveRoot);
+execFileSync("tar", ["-xf", "-", "-C", archiveRoot], {
+  input: execFileSync("git", ["archive", sha, "plugins/slack", "plugins/slack-authentication"], {maxBuffer: 8 * 1024 * 1024}),
 });
-fs.cpSync(
-  "plugins/slack-authentication",
-  path.join(archiveRoot, "plugins/slack-authentication"),
-  { recursive: true },
-);
 const tar = createRequire(path.join(core, "package.json"))("tar"),
   archive = path.join(dir, "slack.tgz");
 await tar.c({ gzip: true, file: archive, cwd: dir }, ["archive-root"]);
