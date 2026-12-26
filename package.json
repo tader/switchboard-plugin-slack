@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "scripts": {
     "check": "tsc --noEmit && node scripts/check.js && node scripts/permissions.mjs && node --check scripts/login.mjs && node --check scripts/messages.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
