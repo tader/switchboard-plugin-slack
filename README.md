@@ -4,7 +4,7 @@ Slack **browser/desktop sessions or official user OAuth**, conversations, search
 
 ## Install and connect
 
-Install `tader/switchboard-plugin-slack`, folder `plugins/slack`, using Switchboard's plugin installer. Use a Switchboard release with isolated session programs. The OAuth option works independently. A web session also needs Slack Authentication on the sign-in device.
+Install `tader/switchboard-plugin-slack`, folder `plugins/slack`, using Switchboard's plugin installer. Upgrade Switchboard to 0.29.0 or later first. The OAuth option works independently. A web session also needs Slack Authentication on the sign-in device.
 
 ### Approve the host programs
 
