@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/tader/switchboard-plugin-slack/compare/v1.4.0...v2.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* isolate Slack sign-in and messaging with explicit program grants ([#19](https://github.com/tader/switchboard-plugin-slack/issues/19))
+
+### Features
+
+* isolate Slack sign-in and messaging with explicit program grants ([#19](https://github.com/tader/switchboard-plugin-slack/issues/19)) ([fa85e71](https://github.com/tader/switchboard-plugin-slack/commit/fa85e71fad0745318962b49628a73bbcdcc49008))
+
 ## [1.4.0](https://github.com/tader/switchboard-plugin-slack/compare/v1.3.1...v1.4.0) (2026-11-27)
 
 
