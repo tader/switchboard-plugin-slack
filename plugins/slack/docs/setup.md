@@ -6,13 +6,11 @@ order: 1
 
 # Connect Slack
 
-Your administrator must [approve the messages program](https://github.com/tader/switchboard-plugin-slack#approve-the-host-programs) for your user ID. This external program has the full permissions of the server account. Review the optional sign-in, write and event permissions at installation. Select a method and access level for each connection. To receive live events, also enable **Subscribe to live events over public WebSockets** on that connection.
-
-Choose **Use an authentication connection** to reuse a browser or macOS desktop session without installing a Slack app, or **User OAuth** for official user OAuth. Both methods act as you within your workspace permissions and independently enforce the selected read-only/read/write mode.
+Choose **Use Slack Authentication** to reuse a browser or macOS desktop session without installing a Slack app, or **Sign in with Slack** for official user OAuth. Both methods act as you within your workspace permissions and independently enforce the selected read-only/read/write mode.
 
 ## Browser or desktop session (no Slack app)
 
-Install `plugins/slack-authentication` from this repository on your sign-in computer. Add a **Slack Authentication** connection, enter your workspace URL, and choose the local Slack desktop session (macOS) or browser sign-in. Then add a **Slack** connection, choose **Use an authentication connection**, select that source and an access level. No client ID or secret is needed.
+Install `plugins/slack-authentication` from this repository on your sign-in computer. Add a **Slack Authentication** connection, enter your workspace URL, and choose the local Slack desktop session (macOS) or browser sign-in. Then add a **Slack** connection, choose **Use Slack Authentication**, select that source and an access level. No client ID or secret is needed.
 
 For remote use, share the source through Peers and explicitly enable **Share authentication**. See the [authentication setup guide](../../slack-authentication/docs/setup.md) for caching, Keychain access, session renewal and sharing. The guide is also available in the installed Slack Authentication plugin. Your organization's session restrictions still apply.
 
@@ -33,8 +31,8 @@ See Slack's [user OAuth flow](https://docs.slack.dev/authentication/installing-w
 ## Configure Switchboard
 
 1. Copy the app's **Client ID** and **Client Secret** from Basic Information into **Plugins → Slack → Settings**. Do not paste credentials into chats, repository files, or issue reports.
-2. Add a **Slack** connection and choose **User OAuth**.
-3. Choose **Read only** (the default) or **Read and write**. The plugin requests scopes for that mode and independently enforces read-only mode at its API boundary.
+2. Add a **Slack** connection and choose **Sign in with Slack**.
+3. Choose **Read only** (the default) or **Read, reply and update read markers**. The plugin requests scopes for that mode and independently enforces read-only mode at its API boundary.
 4. Complete Slack's authorization in your browser. The resulting identity is bound to both workspace and user. Add another connection for another workspace/account; reconnecting cannot silently switch an existing connection to someone else.
 5. Call `getSlackStatus` to test identity without reading messages. `renew=true` exercises rotation for expiring tokens. Non-rotating tokens are validated without requesting another sign-in.
 

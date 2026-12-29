@@ -4,61 +4,10 @@
   "version": "2.0.0",
   "description": "Cached Slack browser or macOS desktop session for local and explicitly shared peer connections.",
   "icon": "icon.svg",
-  "main": "isolated.js",
-  "permissions": {
-    "version": 1,
-    "required": [
-      {
-        "type": "program",
-        "name": "slack-authentication",
-        "repository": "tader/switchboard-plugin-slack",
-        "background": true,
-        "actions": [
-          "read"
-        ],
-        "authority": {
-          "provider": "slack-authentication",
-          "consumer": "slack",
-          "origin": "https://slack.com",
-          "identity": "/api/auth.test",
-          "cookie": "d",
-          "tenantField": "team_id",
-          "userField": "user_id",
-          "botField": "bot_id"
-        }
-      }
-    ],
-    "optional": [
-      {
-        "feature": "browser",
-        "reason": "Sign in and renew with a dedicated browser. It can reach the internet and local addresses.",
-        "grants": [
-          {
-            "type": "program",
-            "name": "slack-authentication",
-            "repository": "tader/switchboard-plugin-slack",
-            "background": true,
-            "actions": [
-              "browser"
-            ]
-          }
-        ]
-      },
-      {
-        "feature": "desktop",
-        "reason": "Import and renew a session from Slack desktop files and its macOS Keychain item.",
-        "grants": [
-          {
-            "type": "program",
-            "name": "slack-authentication",
-            "repository": "tader/switchboard-plugin-slack",
-            "background": true,
-            "actions": [
-              "desktop"
-            ]
-          }
-        ]
-      }
-    ]
-  }
+  "settings": [
+    {
+      "key": "browserPath",
+      "label": "Chrome or Edge executable (optional)"
+    }
+  ]
 }

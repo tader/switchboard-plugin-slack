@@ -74,13 +74,17 @@ it explicitly to your Slack app and review the scopes/events in Slack. There is 
 automatic app creation, consent expansion or cloud subscription registration.
 
 Enable Socket Mode in Slack and create an app-level `xapp` token with
-`connections:write` and `authorizations:read`. Set the plugin's **Use an app for event streams**, **Event application ID** (`A...`) and secret **Event application token** settings. Use an app installed for each relevant workspace/user. User data
+`connections:write` and `authorizations:read`. Set the plugin's **Enable Socket Mode
+events**, **Socket Mode Slack app ID** (`A...`) and secret **Socket Mode app-level
+token** settings. Use an app installed for each relevant workspace/user. User data
 reads and writes continue through the connection's own credentials and permissions;
 the app token is only sent to two fixed Slack app-level API methods. A rejected app
 token disables native receive work without pausing otherwise working user OAuth or
-fallback reconciliation. A receiver requires both stream approval and connection opt-in.
+fallback reconciliation. Core discovery reports native support only when configured.
 
-Each connection uses a separate socket. Enable live events on only one connection per app token. Slack distributes events across sockets for the same app. Use reconciliation for other connections. A hello that
+One socket is shared by active connection receivers. Slack load-balances events
+across sockets for the same app, so do not run independent receivers for this app
+token on other instances unless they share a durable delivery router. A hello that
 reports multiple sockets backs off instead of claiming complete receive coverage. Switchboard
 peers already keep provider receive work at the connection owner; use a dedicated
 Slack event app per independent owner installation.
