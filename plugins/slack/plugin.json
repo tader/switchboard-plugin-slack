@@ -1,7 +1,7 @@
 {
   "id": "slack",
   "name": "Slack",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Slack web sessions or official user OAuth, conversations, search, messaging and explicit unread triage.",
   "dependencies": [
     "oauth2",

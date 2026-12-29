@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/tader/switchboard-plugin-slack/compare/v2.0.0...v3.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#21](https://github.com/tader/switchboard-plugin-slack/issues/21))
+
+### Features
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#21](https://github.com/tader/switchboard-plugin-slack/issues/21)) ([e2bd243](https://github.com/tader/switchboard-plugin-slack/commit/e2bd24341bc149f5abf14e7b709a1e33ca30360a))
+
 ## [2.0.0](https://github.com/tader/switchboard-plugin-slack/compare/v1.4.0...v2.0.0) (2026-12-26)
 
 
