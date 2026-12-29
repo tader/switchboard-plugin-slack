@@ -8,7 +8,7 @@
     "slack-authentication"
   ],
   "dependencyVersions": {
-    "oauth2": "^3.0.0",
+    "oauth2": "^1.0.0",
     "slack-authentication": "^3.0.0"
   },
   "icon": "icon.svg",

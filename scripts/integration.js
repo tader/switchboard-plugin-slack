@@ -37,6 +37,15 @@ fs.cpSync(
   path.join(archiveRoot, "plugins/slack-authentication"),
   { recursive: true },
 );
+// Exercise the paired major release before Release Please stamps both manifests.
+for (const plugin of ["slack", "slack-authentication"]) {
+  const file = path.join(archiveRoot, "plugins", plugin, "plugin.json");
+  const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (manifest.version === "2.0.0") {
+    manifest.version = "3.0.0";
+    fs.writeFileSync(file, JSON.stringify(manifest));
+  }
+}
 const tar = createRequire(path.join(core, "package.json"))("tar"),
   archive = path.join(dir, "slack.tgz");
 await tar.c({ gzip: true, file: archive, cwd: dir }, ["archive-root"]);
